@@ -28,14 +28,15 @@ jobs:
 
       - name: Generate Android project files
         run: |
-          rm -rf Android Lib
-          flutter create --platforms=android --org com.offlinechat.app .
-          cp _backup/pubspec.yaml pubspec.yaml
-          cp _backup/main.dart lib/main.dart
-          cp _backup/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
-          rm -rf _backup
+          mkdir -p _temp
+          cd _temp
+          flutter create --platforms=android --org com.offlinechat.app --project-name offline_voice_chat .
+          cp ../_backup/pubspec.yaml pubspec.yaml
+          cp ../_backup/main.dart lib/main.dart
+          cp ../_backup/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
 
       - name: Get packages and build APK
+        working-directory: _temp
         run: |
           flutter pub get
           flutter build apk --release
@@ -44,4 +45,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: offline-voice-chat-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: _temp/build/app/outputs/flutter-apk/app-release.apk
