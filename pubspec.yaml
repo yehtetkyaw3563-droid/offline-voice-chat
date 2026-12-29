@@ -1,0 +1,20 @@
+yaml
+name: offline_voice_chat
+description: Offline Bluetooth and Wi-Fi Direct text and voice chat app.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  nearby_connections: ^4.1.1
+  permission_handler: ^11.3.1
+  record: ^5.2.0
+  audioplayers: ^6.1.0
+  path_provider: ^2.1.4
+
+flutter:
+  uses-material-design: true
